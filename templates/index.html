@@ -6,7 +6,7 @@
     <title>Consultorio Psicológico - Panel Principal</title>
     
     <!-- ENLACE AL ARCHIVO DE ESTILOS CSS -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="static/styles.css">
 </head>
 <body>
 
@@ -43,18 +43,47 @@
         <!-- Sección 2: Alta de Paciente -->
         <section id="pacientes" class="tarjeta">
     <h2>Registrar Nuevo Paciente</h2>
-    <form action="#" method="POST">
-        <div class="grupo-campo">
-            <label for="nombre_paciente">Nombre Completo:</label>
-            <input type="text" id="nombre_paciente" name="nombre_paciente" required>
-        </div>
-        <button type="button" class="btn-primario" onclick="notificarRegistro()">Guardar Paciente</button>
+    <!-- FORMULARIO AMPLIADO DE PACIENTE -->
+<form action="/guardar_paciente" method="POST">
 
-<!-- PÁRRAFO PARA MOSTRAR LA RESPUESTA -->
-<p id="mensaje_paciente"></p>
-    </form>
-</section>
+    <label for="nombre_paciente">Nombre y Apellido:</label>
+    <input type="text" id="nombre_paciente" name="nombre_paciente" placeholder="Ej: Ana María Ruiz" required>
 
+    <label for="edad_paciente">Edad:</label>
+    <input type="number" id="edad_paciente" name="edad_paciente" placeholder="Ej: 30" required>
+
+    <label for="motivo_paciente">Motivo de Consulta:</label>
+    <input type="text" id="motivo_paciente" name="motivo_paciente" placeholder="Ej: Ansiedad, Desarrollo personal" required>
+
+    <button type="submit" class="btn-primario" style="margin-top: 10px;">Registrar Ficha en Servidor</button>
+
+</form>
+
+<hr style="margin: 20px 0;">
+
+<h3>Fichas Clínicas en el Servidor:</h3>
+
+{% if pacientes %}
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        {% for paciente in pacientes %}
+            <div style="border: 1px solid #ccc; padding: 12px; border-radius: 6px; background-color: #f9f9f9; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>👤 {{ paciente.nombre }}</strong> ({{ paciente.edad }} años)
+                    <p style="margin: 5px 0 0 0; color: #555;">💬 <em>Motivo:</em> {{ paciente.motivo }}</p>
+                </div>
+                
+                <!-- BOTÓN PARA ELIMINAR PACIENTE POR SU ID -->
+                <form action="/eliminar_paciente/{{ paciente.id }}" method="POST" style="margin: 0;">
+                    <button type="submit" style="background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                        🗑️ Eliminar
+                    </button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No hay fichas registradas en el servidor aún.</p>
+{% endif %}
         <!-- Sección 3: Agendar Turno -->
         <section id="turnos" class="tarjeta">
     <h2>Agendar Nuevo Turno</h2>
@@ -90,6 +119,6 @@
         <p>Soporte: <a href="mailto:soporte@consultorio.com">soporte@consultorio.com</a></p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="static/script.js"></script>
 </body>
 </html>
