@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio Psicológico - Panel Principal</title>
+    
+    <!-- ENLACE AL ARCHIVO DE ESTILOS CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- CABECERA PRINCIPAL Y NAVEGACIÓN -->
+    <header>
+        <h1>Consultorio Psicológico Integral </h1>
+        <p>Sistema de gestión integral para profesionales de la salud mental.</p>
+
+        <nav>
+            <ul>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#pacientes">Nuevo Paciente</a></li>
+                <li><a href="#turnos">Agendar Turno</a></li>
+                <li><a href="#noticias">Noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- Sección 1: Horarios de Atención -->
+        <section id="horarios" class="tarjeta">
+            <h2>Horarios de Atención</h2>
+            <ol>
+                <li>Lunes</li>
+                <li>Martes</li>
+                <li>Miércoles</li>
+                <li>Jueves</li>
+                <li>Viernes</li>
+            </ol>
+        </section>
+
+        <!-- Sección 2: Alta de Paciente -->
+        <section id="pacientes" class="tarjeta">
+    <h2>Registrar Nuevo Paciente</h2>
+    <form action="#" method="POST">
+        <div class="grupo-campo">
+            <label for="nombre_paciente">Nombre Completo:</label>
+            <input type="text" id="nombre_paciente" name="nombre_paciente" required>
+        </div>
+        <button type="button" class="btn-primario" onclick="notificarRegistro()">Guardar Paciente</button>
+
+<!-- PÁRRAFO PARA MOSTRAR LA RESPUESTA -->
+<p id="mensaje_paciente"></p>
+    </form>
+</section>
+
+        <!-- Sección 3: Agendar Turno -->
+        <section id="turnos" class="tarjeta">
+    <h2>Agendar Nuevo Turno</h2>
+    <form action="#" method="POST">
+        <div class="grupo-campo">
+            <label for="nombre_turno">Nombre del Paciente:</label>
+            <input type="text" id="nombre_turno">
+        </div>
+        <button type="button" onclick="notificarTurno()">Reservar Turno</button>
+
+<!-- PÁRRAFO PARA MOSTRAR LA RESPUESTA -->
+<p id="mensaje_turno"></p>
+    </form>
+</section>
+
+        <!-- Sección 4: Noticias -->
+        <section id="noticias" class="tarjeta">
+        <article>
+            <h3>Recordatorio: Protocolo de Fichas Clínicas</h3>
+            <p class="alerta">
+                Recordamos a todo el personal la importancia de completar las
+                fichas clínicas de manera correcta, garantizando la confidencialidad
+                de la información y el cumplimiento de los protocolos establecidos.
+            </p>
+        </article>
+    </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Sistema de Gestión Clínica &copy; 2026 - Todos los derechos reservados.</p>
+        <p>Soporte: <a href="mailto:soporte@consultorio.com">soporte@consultorio.com</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* ==========================================
+   1. RESETEO Y ESTILOS GENERALES
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333333;
+    padding: 20px;
+}
+
+/* ==========================================
+   2. CABECERA Y MENÚ DE NAVEGACIÓN
+   ========================================== */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 22px;
+    color: #ffffff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #34495e;
+    color: #1abc9c;
+}
+
+/* ==========================================
+   3. ESTRUCTURA DE TARJETAS Y FORMULARIOS
+   ========================================== */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.tarjeta h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Alineación de etiqueta e input con Flexbox */
+.grupo-campo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.grupo-campo label {
+    font-weight: bold;
+    min-width: 160px; /* Le da un ancho parejo a las etiquetas */
+}
+
+.grupo-campo input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex: 1; /* Hace que el cuadro de texto ocupe el espacio sobrante */
+}
+
+/* ==========================================
+   4. BOTONES Y ESTILOS ESPECIALES
+   ========================================== */
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: #16a085;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #117a65;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.alerta {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+/* ==========================================
+   5. PIE DE PÁGINA
+   ========================================== */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+footer a {
+    color: #1abc9c;
+}
+
+/* ==========================================
+   6. RESPONSIVE DESIGN (CELULARES)
+   ========================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav a {
+        display: block;
+        text-align: center;
+    }
+
+    .grupo-campo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grupo-campo label {
+        min-width: auto;
+    }
+
+    .grupo-campo input {
+        width: 100%;
+    }
+}
