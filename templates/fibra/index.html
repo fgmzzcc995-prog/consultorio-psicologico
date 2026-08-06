@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fibra óptica simétrica de hasta 10 Gb en tu casa o negocio. Instalación en 48 h, soporte local y una conexión que no se cae. Comprueba la cobertura en tu dirección.">
+  <meta name="theme-color" content="#05070f">
+  <title>Lumen Fibra — Velocidad simétrica real, conexión sin cortes</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%2322e3f5' stroke-width='3'/><circle cx='16' cy='16' r='5' fill='%232f6bff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="{{ url_for('static', filename='fibra/css/styles.css') }}">
+
+  <noscript>
+    <style>
+      body[data-loading] { overflow: auto; }
+      .loader, .cursor, .hero__canvas { display: none !important; }
+      [data-reveal], .word > span { opacity: 1 !important; transform: none !important; }
+      .gauge__value { stroke-dashoffset: 34; }
+      .panel .metric__bar::after { width: var(--w); }
+      .compare__body .bar__rail i { width: 100%; }
+    </style>
+  </noscript>
+</head>
+
+<body data-loading>
+
+<!-- ══════════════ CAPAS GLOBALES ══════════════ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <svg class="loader__mark" viewBox="0 0 64 64"><circle class="loader__track" cx="32" cy="32" r="26"/><circle class="loader__arc" cx="32" cy="32" r="26"/></svg>
+    <span class="loader__label">Estableciendo enlace<em>…</em></span>
+  </div>
+</div>
+
+<a class="skip-link" href="#hero">Saltar al contenido</a>
+
+<!-- ══════════════ NAVEGACIÓN ══════════════ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#hero" aria-label="Lumen Fibra, inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="url(#bg1)" stroke-width="2"/>
+          <circle cx="20" cy="20" r="9" stroke="url(#bg1)" stroke-width="2" opacity=".55"/>
+          <circle cx="20" cy="20" r="3.4" fill="#22e3f5"/>
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="40" y2="40">
+            <stop stop-color="#2f6bff"/><stop offset="1" stop-color="#22e3f5"/>
+          </linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand__text">Lumen<em>Fibra</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#ventajas" data-nav>Ventajas</a>
+      <a href="#planes" data-nav>Planes</a>
+      <a href="#proceso" data-nav>Instalación</a>
+      <a href="#testimonios" data-nav>Opiniones</a>
+      <a href="#faq" data-nav>FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__phone" href="tel:+34900123456"><span class="pulse-dot"></span>900 123 456</a>
+      <a class="btn btn--primary btn--sm magnetic" href="#cobertura">
+        <span>Comprobar cobertura</span>
+      </a>
+      <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" inert>
+  <nav aria-label="Menú móvil">
+    <a href="#ventajas">Ventajas</a>
+    <a href="#planes">Planes</a>
+    <a href="#proceso">Instalación</a>
+    <a href="#testimonios">Opiniones</a>
+    <a href="#faq">FAQ</a>
+    <a href="#cobertura" class="mobile-menu__cta">Comprobar cobertura</a>
+  </nav>
+  <p class="mobile-menu__foot">Atención local · L-V 8:00–22:00 · Sáb 9:00–15:00</p>
+</div>
+
+<main>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+  <canvas class="hero__canvas" id="fiberCanvas" aria-hidden="true"></canvas>
+  <div class="hero__aurora" aria-hidden="true">
+    <span class="orb orb--1" data-parallax="0.06"></span>
+    <span class="orb orb--2" data-parallax="-0.04"></span>
+    <span class="orb orb--3" data-parallax="0.03"></span>
+  </div>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow reveal" data-reveal>
+        <span class="pulse-dot"></span> Red 100 % FTTH propia · Sin reventa
+      </p>
+
+      <h1 class="hero__title" data-split>
+        Velocidad <em>simétrica</em> real.
+        Conexión que <em>no se cae</em>.
+      </h1>
+
+      <p class="hero__lead reveal" data-reveal data-delay="120">
+        Subes igual de rápido que bajas. Videollamadas sin congelarse, clases online
+        sin cortes y streaming en 4K mientras el resto de la casa sigue conectada.
+        Instalación en 48 h y un técnico de tu zona al teléfono, no un robot.
+      </p>
+
+      <div class="hero__cta reveal" data-reveal data-delay="200">
+        <a class="btn btn--primary magnetic" href="#cobertura">
+          <span>Comprobar mi cobertura</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn--ghost magnetic" href="#planes"><span>Ver planes y precios</span></a>
+      </div>
+
+      <ul class="hero__proof reveal" data-reveal data-delay="280">
+        <li><strong data-counter="99.98" data-decimals="2" data-suffix=" %">99,98 %</strong><span>Disponibilidad media de red</span></li>
+        <li><strong data-counter="48" data-suffix=" h">48 h</strong><span>Instalación desde el alta</span></li>
+        <li><strong data-counter="4.9" data-decimals="1" data-suffix="/5">4,9/5</strong><span>Valoración de clientes</span></li>
+      </ul>
+    </div>
+
+    <!-- Panel de velocidad -->
+    <aside class="hero__panel reveal" data-reveal data-delay="160" aria-label="Medidor de velocidad simétrica">
+      <div class="panel glass">
+        <header class="panel__head">
+          <span class="panel__title"><span class="pulse-dot"></span> Enlace activo</span>
+          <span class="panel__badge">FTTH · XGS-PON</span>
+        </header>
+
+        <div class="gauge" data-gauge>
+          <svg viewBox="0 0 240 150" class="gauge__svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2f6bff"/><stop offset=".55" stop-color="#22e3f5"/><stop offset="1" stop-color="#8affef"/>
+              </linearGradient>
+            </defs>
+            <path class="gauge__track" d="M25 132a95 95 0 0 1 190 0"/>
+            <path class="gauge__value" d="M25 132a95 95 0 0 1 190 0"/>
+          </svg>
+          <div class="gauge__readout">
+            <span class="gauge__num" data-counter="1000" data-duration="2200">1000</span>
+            <span class="gauge__unit">Mb simétricos</span>
+          </div>
+        </div>
+
+        <div class="panel__metrics">
+          <div class="metric">
+            <span class="metric__label">Bajada</span>
+            <span class="metric__val"><b data-counter="1000">1000</b> Mb</span>
+            <i class="metric__bar" style="--w:100%"></i>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Subida</span>
+            <span class="metric__val"><b data-counter="1000">1000</b> Mb</span>
+            <i class="metric__bar" style="--w:100%"></i>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Latencia</span>
+            <span class="metric__val"><b data-counter="3">3</b> ms</span>
+            <i class="metric__bar" style="--w:12%"></i>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Jitter</span>
+            <span class="metric__val"><b data-counter="1" data-decimals="1">1,0</b> ms</span>
+            <i class="metric__bar" style="--w:8%"></i>
+          </div>
+        </div>
+
+        <footer class="panel__foot">
+          <span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Sin pérdida de paquetes en las últimas 24 h</span>
+        </footer>
+      </div>
+
+      <!-- Placeholder de imagen: foto de instalación / router -->
+      <figure class="ph ph--panel" data-ph="Foto: router + roseta óptica (1200×800)">
+        <span class="ph__label">Imagen pendiente</span>
+      </figure>
+    </aside>
+  </div>
+
+  <a class="hero__scroll" href="#ventajas" aria-label="Bajar a ventajas">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+    <span>Scroll</span>
+  </a>
+</section>
+
+<!-- ══════════════ MARQUEE DE CONFIANZA ══════════════ -->
+<section class="strip" aria-label="Indicadores de servicio">
+  <div class="marquee" data-marquee>
+    <div class="marquee__track">
+      <span>Fibra simétrica hasta 10 Gb</span><i>◆</i>
+      <span>Instalación en 48 h</span><i>◆</i>
+      <span>Soporte con técnicos de tu zona</span><i>◆</i>
+      <span>Router Wi-Fi 7 incluido</span><i>◆</i>
+      <span>Sin permanencia en el plan Flex</span><i>◆</i>
+      <span>IP fija para negocios</span><i>◆</i>
+      <span>Latencia media de 3 ms</span><i>◆</i>
+      <span>Red propia, sin reventa</span><i>◆</i>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VENTAJAS / COMPARATIVA ══════════════ -->
+<section class="section" id="ventajas">
+  <div class="container">
+    <header class="sec-head">
+      <p class="eyebrow reveal" data-reveal><span class="pulse-dot"></span> Fibra vs. ADSL vs. 4G/5G</p>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">
+        No es que vayas lento.<br>Es que <em>la tecnología</em> te limita.
+      </h2>
+      <p class="sec-lead reveal" data-reveal data-delay="140">
+        El cobre y la red móvil se degradan con la distancia, la humedad y los vecinos conectados
+        a la vez. La luz, no. Compara lo que cambia en el día a día.
+      </p>
+    </header>
+
+    <div class="compare reveal" data-reveal data-delay="120">
+      <div class="compare__tabs" role="tablist" aria-label="Tecnologías de conexión">
+        <button role="tab" class="tab is-active" data-tech="fibra" aria-selected="true">Fibra óptica</button>
+        <button role="tab" class="tab" data-tech="adsl" aria-selected="false">ADSL / cobre</button>
+        <button role="tab" class="tab" data-tech="movil" aria-selected="false">4G / 5G</button>
+        <span class="tab__glider" aria-hidden="true"></span>
+      </div>
+
+      <div class="compare__body">
+        <div class="compare__bars" id="compareBars">
+          <div class="bar" data-key="bajada">
+            <div class="bar__head"><span>Bajada real</span><b>1.000 Mb</b></div>
+            <div class="bar__rail"><i></i></div>
+          </div>
+          <div class="bar" data-key="subida">
+            <div class="bar__head"><span>Subida real</span><b>1.000 Mb</b></div>
+            <div class="bar__rail"><i></i></div>
+          </div>
+          <div class="bar" data-key="latencia">
+            <div class="bar__head"><span>Latencia (menos es mejor)</span><b>3 ms</b></div>
+            <div class="bar__rail"><i></i></div>
+          </div>
+          <div class="bar" data-key="estabilidad">
+            <div class="bar__head"><span>Estabilidad en hora punta</span><b>98 %</b></div>
+            <div class="bar__rail"><i></i></div>
+          </div>
+        </div>
+
+        <aside class="compare__note glass" id="compareNote">
+          <h3 class="compare__note-title">Fibra óptica</h3>
+          <p class="compare__note-text">Luz por vidrio: la señal no se degrada con la distancia ni le afectan las tormentas.</p>
+          <ul class="compare__list">
+            <li>Sube archivos y haz backups sin bloquear la casa</li>
+            <li>Videollamadas nítidas aunque haya 20 dispositivos</li>
+            <li>Ping estable para gaming y trabajo remoto</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal" data-reveal data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        </span>
+        <h3>Simetría real</h3>
+        <p>1 Gb de bajada <em>y</em> 1 Gb de subida. Enviar un proyecto de 20 GB deja de ser un café de espera.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+
+      <article class="card reveal" data-reveal data-delay="80" data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <h3>Latencia de 3 ms</h3>
+        <p>El ADSL ronda 40–60 ms y el móvil sube en hora punta. Se nota en cada clic, no solo en los test.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+
+      <article class="card reveal" data-reveal data-delay="160" data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <h3>Sin cortes ni saturación</h3>
+        <p>Cada hogar tiene su hilo dedicado. No compartes ancho de banda con toda la manzana a las 21:00.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+
+      <article class="card reveal" data-reveal data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z"/><path d="M8 21h8M12 18v3M7 12h4"/></svg>
+        </span>
+        <h3>Wi-Fi que llega al final del pasillo</h3>
+        <p>Router Wi-Fi 7 y repetidores mallados incluidos. Medimos la cobertura casa por casa antes de irnos.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+
+      <article class="card reveal" data-reveal data-delay="80" data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v5a3 3 0 0 1-3 3h-2"/><path d="M3 14h3v5H4a1 1 0 0 1-1-1zM18 14h3v4a1 1 0 0 1-1 1h-2z"/></svg>
+        </span>
+        <h3>Soporte de aquí</h3>
+        <p>Atiende una persona en menos de 60 segundos de media. Si hace falta, un técnico va el mismo día.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+
+      <article class="card reveal" data-reveal data-delay="160" data-tilt>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 17V7l6 4 6-8 6 6v8z"/></svg>
+        </span>
+        <h3>Precio que no sube a los 6 meses</h3>
+        <p>Sin promociones trampa. La cuota que contratas es la que pagas el mes 24.</p>
+        <span class="card__beam" aria-hidden="true"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PLANES ══════════════ -->
+<section class="section section--planes" id="planes">
+  <div class="beam-bg" aria-hidden="true"></div>
+  <div class="container">
+    <header class="sec-head sec-head--center">
+      <p class="eyebrow reveal" data-reveal><span class="pulse-dot"></span> Planes y velocidades</p>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">Elige tu <em>ancho de luz</em></h2>
+      <p class="sec-lead reveal" data-reveal data-delay="140">
+        Todos incluyen router Wi-Fi 7, instalación, IP dinámica y soporte 7 días.
+        Cambia de plan cuando quieras, sin penalización.
+      </p>
+
+      <div class="switch reveal" data-reveal data-delay="180" role="group" aria-label="Tipo de cliente">
+        <button class="switch__opt is-active" data-audience="hogar" aria-pressed="true">Hogar</button>
+        <button class="switch__opt" data-audience="negocio" aria-pressed="false">Negocio</button>
+        <span class="switch__pill" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="plans" id="plans">
+      <article class="plan reveal" data-reveal data-tilt
+               data-hogar-name="Esencial" data-hogar-speed="300" data-hogar-price="24"
+               data-hogar-for="Teletrabajo puntual y streaming en 2 pantallas"
+               data-negocio-name="Negocio S" data-negocio-speed="600" data-negocio-price="39"
+               data-negocio-for="Oficinas de 1 a 3 personas, TPV y facturación en la nube">
+        <header class="plan__head">
+          <h3 class="plan__name">Esencial</h3>
+          <p class="plan__for">Teletrabajo puntual y streaming en 2 pantallas</p>
+        </header>
+        <div class="plan__speed">
+          <b data-plan-speed>300</b><span>Mb simétricos</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__cur">€</span><b data-plan-price>24</b><span class="plan__per">/mes</span>
+        </div>
+        <ul class="plan__list">
+          <li>Router Wi-Fi 7 incluido</li>
+          <li>Instalación gratuita en 48 h</li>
+          <li>Soporte L-D 8:00–22:00</li>
+          <li>Sin permanencia</li>
+        </ul>
+        <a class="btn btn--ghost btn--full magnetic" href="#cobertura"><span>Comprobar cobertura</span></a>
+      </article>
+
+      <article class="plan plan--featured reveal" data-reveal data-delay="90" data-tilt
+               data-hogar-name="Pro" data-hogar-speed="1000" data-hogar-price="34"
+               data-hogar-for="Casa entera conectada, 4K y videollamadas todo el día"
+               data-negocio-name="Negocio M" data-negocio-speed="2000" data-negocio-price="59"
+               data-negocio-for="Locales y equipos de hasta 15 personas con cámaras y VoIP">
+        <span class="plan__ribbon">El más elegido</span>
+        <span class="plan__border" aria-hidden="true"></span>
+        <header class="plan__head">
+          <h3 class="plan__name">Pro</h3>
+          <p class="plan__for">Casa entera conectada, 4K y videollamadas todo el día</p>
+        </header>
+        <div class="plan__speed">
+          <b data-plan-speed>1000</b><span>Mb simétricos</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__cur">€</span><b data-plan-price>34</b><span class="plan__per">/mes</span>
+        </div>
+        <ul class="plan__list">
+          <li>Todo lo del plan anterior</li>
+          <li>Repetidor mallado incluido</li>
+          <li>Prioridad de tráfico en videollamada</li>
+          <li>Soporte prioritario en 60 s</li>
+        </ul>
+        <a class="btn btn--primary btn--full magnetic" href="#cobertura"><span>Comprobar cobertura</span></a>
+      </article>
+
+      <article class="plan reveal" data-reveal data-delay="180" data-tilt
+               data-hogar-name="Ultra" data-hogar-speed="5000" data-hogar-price="49"
+               data-hogar-for="Creadores, gaming competitivo y cargas de datos pesadas"
+               data-negocio-name="Negocio XL" data-negocio-speed="10000" data-negocio-price="99"
+               data-negocio-for="Estudios, clínicas y varias sedes con tráfico crítico">
+        <header class="plan__head">
+          <h3 class="plan__name">Ultra</h3>
+          <p class="plan__for">Creadores, gaming competitivo y cargas de datos pesadas</p>
+        </header>
+        <div class="plan__speed">
+          <b data-plan-speed>5000</b><span>Mb simétricos</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__cur">€</span><b data-plan-price>49</b><span class="plan__per">/mes</span>
+        </div>
+        <ul class="plan__list">
+          <li>Todo lo del plan intermedio</li>
+          <li>IP fija opcional</li>
+          <li>Puerto 10 GbE en el router</li>
+          <li>SLA de reparación en 8 h</li>
+        </ul>
+        <a class="btn btn--ghost btn--full magnetic" href="#cobertura"><span>Comprobar cobertura</span></a>
+      </article>
+    </div>
+
+    <p class="plans__foot reveal" data-reveal>
+      Precios con IVA incluido. ¿Necesitas fibra dedicada, SLA 24/7 o varias sedes?
+      <a href="#cobertura">Te preparamos un plan a medida</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ PROCESO ══════════════ -->
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="sec-head">
+      <p class="eyebrow reveal" data-reveal><span class="pulse-dot"></span> Instalación</p>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">De la llamada a los <em>1000 Mb</em>, en 48 h</h2>
+    </header>
+
+    <div class="steps">
+      <span class="steps__line" aria-hidden="true"><i class="steps__pulse"></i></span>
+
+      <article class="step reveal" data-reveal>
+        <span class="step__num">01</span>
+        <h3>Compruebas cobertura</h3>
+        <p>Escribes tu dirección o código postal y te decimos en 3 segundos qué velocidad llega a tu portal.</p>
+      </article>
+      <article class="step reveal" data-reveal data-delay="90">
+        <span class="step__num">02</span>
+        <h3>Elegimos la hora</h3>
+        <p>Franjas de 2 horas, también por la tarde. Te avisamos por SMS cuando el técnico sale hacia tu casa.</p>
+      </article>
+      <article class="step reveal" data-reveal data-delay="180">
+        <span class="step__num">03</span>
+        <h3>Instalamos limpio</h3>
+        <p>Roseta óptica, fusión y router. Sin agujeros innecesarios y recogiendo todo al terminar.</p>
+      </article>
+      <article class="step reveal" data-reveal data-delay="270">
+        <span class="step__num">04</span>
+        <h3>Medimos y te lo enseñamos</h3>
+        <p>Test de velocidad y mapa de Wi-Fi habitación por habitación. Si algo falla, se ajusta en el momento.</p>
+      </article>
+    </div>
+
+    <!-- Placeholder de imagen ancha -->
+    <figure class="ph ph--wide reveal" data-reveal data-ph="Foto: técnico fusionando fibra (2400×1000)">
+      <span class="ph__label">Imagen pendiente · 2400×1000</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIOS ══════════════ -->
+<section class="section section--testi" id="testimonios">
+  <div class="container">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow reveal" data-reveal><span class="pulse-dot"></span> Opiniones</p>
+        <h2 class="sec-title reveal" data-reveal data-delay="80">Lo que cambia cuando<br>la conexión <em>deja de ser el problema</em></h2>
+      </div>
+      <div class="testi__nav reveal" data-reveal data-delay="140">
+        <button class="round-btn" data-testi="prev" aria-label="Anterior testimonio">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="round-btn" data-testi="next" aria-label="Siguiente testimonio">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="testi" data-testi-slider>
+      <div class="testi__track" id="testiTrack">
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="5 de 5">★★★★★</div>
+          <blockquote>Hacía videollamadas con el móvil en la mano por si se caía el ADSL. Desde la instalación no he tenido ni un corte, y subo los vídeos del curso en minutos.</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Marta Ruiz</b><em>Formadora online · Valencia</em></span>
+          </footer>
+        </article>
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="5 de 5">★★★★★</div>
+          <blockquote>Tenemos el TPV, la música y las cámaras en la misma línea. Antes se caía cada tarde. Llevamos ocho meses sin una sola incidencia en el local.</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Javier Peña</b><em>Cafetería La Bóveda · Zaragoza</em></span>
+          </footer>
+        </article>
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="5 de 5">★★★★★</div>
+          <blockquote>Lo que más valoro es llamar y que responda alguien que sabe de qué hablo. Me cambiaron el router un sábado por la mañana sin discutir.</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Lucía Ferrer</b><em>Arquitecta autónoma · Girona</em></span>
+          </footer>
+        </article>
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="5 de 5">★★★★★</div>
+          <blockquote>Somos cuatro en casa: dos teletrabajando, mi hijo con clases online y la tele en 4K. Por primera vez nadie se queja de que «alguien está gastando internet».</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Andrés Molina</b><em>Ingeniero · Madrid</em></span>
+          </footer>
+        </article>
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="4 de 5">★★★★☆</div>
+          <blockquote>Venía del 5G con router portátil y la diferencia en subida es brutal: de 12 a 940 Mb. Solo le pongo un pero, tardaron 3 días en vez de 2.</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Nerea Ibáñez</b><em>Editora de vídeo · Bilbao</em></span>
+          </footer>
+        </article>
+
+        <article class="quote glass">
+          <div class="quote__stars" aria-label="5 de 5">★★★★★</div>
+          <blockquote>Instalación impecable, sin cables colgando y explicándome todo. El mapa de Wi-Fi que hicieron al final me pareció un detalle de otro nivel.</blockquote>
+          <footer>
+            <span class="avatar ph" data-ph="Avatar 200×200" aria-hidden="true"></span>
+            <span><b>Toni Serra</b><em>Gestoría Serra · Palma</em></span>
+          </footer>
+        </article>
+
+      </div>
+      <div class="testi__dots" id="testiDots" role="tablist" aria-label="Paginación de testimonios"></div>
+    </div>
+
+    <p class="testi__disclaimer reveal" data-reveal>
+      * Testimonios de ejemplo para maquetación. Se sustituirán por opiniones reales verificadas.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ COBERTURA + CONTACTO ══════════════ -->
+<section class="section section--cobertura" id="cobertura">
+  <div class="container">
+    <div class="cov">
+
+      <!-- Comprobador -->
+      <div class="cov__checker glass reveal" data-reveal>
+        <span class="radar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="eyebrow"><span class="pulse-dot"></span> Comprobador de cobertura</p>
+        <h2 class="cov__title">¿Llega la fibra a <em>tu puerta</em>?</h2>
+        <p class="cov__lead">Escribe tu dirección completa o tu código postal. Consultamos el mapa de red en tiempo real.</p>
+
+        <form class="cov__form" id="coverageForm" novalidate>
+          <div class="field">
+            <label for="cov-input">Dirección o código postal</label>
+            <div class="field__wrap">
+              <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <input id="cov-input" name="direccion" type="text" inputmode="text" autocomplete="street-address"
+                     placeholder="Calle Mayor 12, 3ºB — o 46001" required>
+            </div>
+            <p class="field__error" id="cov-error" role="alert" hidden></p>
+          </div>
+          <button class="btn btn--primary btn--full magnetic" type="submit" id="covSubmit">
+            <span class="btn__text">Comprobar cobertura</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="cov__result" id="covResult" aria-live="polite" hidden></div>
+
+        <ul class="cov__mini">
+          <li><b>+142.000</b> hogares pasados</li>
+          <li><b>38</b> municipios</li>
+          <li><b>3 s</b> de consulta</li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="cov__contact reveal" data-reveal data-delay="120">
+        <p class="eyebrow"><span class="pulse-dot"></span> Hablamos</p>
+        <h2 class="sec-title sec-title--sm">Te llamamos <em>cuando te venga bien</em></h2>
+        <p class="sec-lead">Déjanos tus datos y un asesor de tu zona te llama en menos de 2 horas laborables. Sin call center, sin letra pequeña.</p>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="c-nombre">Nombre y apellidos</label>
+              <input id="c-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ana García" required>
+            </div>
+            <div class="field">
+              <label for="c-tel">Teléfono</label>
+              <input id="c-tel" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000" required>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" placeholder="ana@correo.com" required>
+            </div>
+            <div class="field">
+              <label for="c-tipo">Tipo de instalación</label>
+              <select id="c-tipo" name="tipo">
+                <option value="hogar">Hogar</option>
+                <option value="negocio">Pequeño negocio</option>
+                <option value="varias-sedes">Varias sedes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-mensaje">¿Qué te está fallando ahora? <span class="field__opt">(opcional)</span></label>
+            <textarea id="c-mensaje" name="mensaje" rows="3" placeholder="Se me corta en las videollamadas por las tardes…"></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="consent" id="c-consent" required>
+            <span class="check__box" aria-hidden="true"></span>
+            <span>He leído y acepto la <a href="#">política de privacidad</a>. Solo usaremos tus datos para contactarte sobre esta consulta.</span>
+          </label>
+
+          <button class="btn btn--primary btn--full magnetic" type="submit" id="contactSubmit">
+            <span class="btn__text">Quiero que me llamen</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="form__status" id="contactStatus" role="status" hidden></p>
+        </form>
+
+        <ul class="cov__contacts">
+          <li><span>Teléfono</span><a href="tel:+34900123456">900 123 456</a></li>
+          <li><span>Email</span><a href="mailto:hola@lumenfibra.es">hola@lumenfibra.es</a></li>
+          <li><span>Horario</span><b>L-V 8:00–22:00 · Sáb 9:00–15:00</b></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section class="section section--faq" id="faq">
+  <div class="container">
+    <header class="sec-head sec-head--center">
+      <p class="eyebrow reveal" data-reveal><span class="pulse-dot"></span> Dudas frecuentes</p>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">Lo que suelen preguntarnos</h2>
+    </header>
+
+    <div class="faq reveal" data-reveal data-delay="120">
+      <details class="faq__item">
+        <summary><span>¿Qué pasa si en mi dirección todavía no hay cobertura?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>Te apuntamos en la lista de despliegue de tu calle y te avisamos el día que la fibra llega a tu portal, sin compromiso. Si vamos a pasar por tu zona en menos de 6 meses, el comprobador te lo indica con la fecha estimada.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿Tengo que darme de baja yo con mi operador actual?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>No. Gestionamos la portabilidad completa, incluido el número fijo, y no cortamos tu línea antigua hasta que la nueva está funcionando y medida.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿La instalación deja obra o agujeros?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>En la mayoría de casos aprovechamos el tubo del teléfono o del portero. Si hiciera falta perforar, el técnico te lo enseña antes y decides tú. Siempre grapamos por rodapié y recogemos al acabar.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿Por qué mi Wi-Fi va lento aunque tenga fibra?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>Casi siempre es cobertura Wi-Fi, no la línea: muros, la posición del router o un equipo antiguo. Por eso medimos habitación por habitación al instalar y añadimos repetidores mallados cuando el plano lo pide.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿Hay permanencia?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>El plan Flex no tiene permanencia. Los planes con router de gama alta incluido tienen 12 meses; si te vas antes, solo abonas la parte proporcional del equipo, nunca una penalización sorpresa.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>Para mi negocio, ¿qué me dais que no dé un operador grande?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__body"><p>IP fija, SLA de reparación en 8 horas, router de respaldo y un teléfono directo con la persona que gestiona tu cuenta. Si el local para, para nuestro día también.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA FINAL ══════════════ -->
+<section class="cta-final">
+  <div class="cta-final__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cta-final__inner reveal" data-reveal>
+      <h2>Deja de pelearte con el router.</h2>
+      <p>Comprueba en 3 segundos qué velocidad simétrica llega hoy a tu dirección.</p>
+      <a class="btn btn--primary btn--lg magnetic" href="#cobertura">
+        <span>Comprobar cobertura</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#hero">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="17" stroke="url(#bg2)" stroke-width="2"/>
+              <circle cx="20" cy="20" r="9" stroke="url(#bg2)" stroke-width="2" opacity=".55"/>
+              <circle cx="20" cy="20" r="3.4" fill="#22e3f5"/>
+              <defs><linearGradient id="bg2" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#2f6bff"/><stop offset="1" stop-color="#22e3f5"/>
+              </linearGradient></defs>
+            </svg>
+          </span>
+          <span class="brand__text">Lumen<em>Fibra</em></span>
+        </a>
+        <p>Red de fibra óptica propia para hogares y pequeños negocios. Velocidad simétrica, soporte cercano y cero letra pequeña.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Servicio">
+        <h3>Servicio</h3>
+        <a href="#planes">Planes</a>
+        <a href="#ventajas">Ventajas de la fibra</a>
+        <a href="#proceso">Cómo instalamos</a>
+        <a href="#cobertura">Cobertura</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <a href="#testimonios">Opiniones</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#cobertura">Contacto</a>
+        <a href="{{ url_for('consultorio') }}">Área interna</a>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Contacto</h3>
+        <a href="tel:+34900123456">900 123 456</a>
+        <a href="mailto:hola@lumenfibra.es">hola@lumenfibra.es</a>
+        <p class="footer__mini">L-V 8:00–22:00<br>Sáb 9:00–15:00</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Lumen Fibra. Marca de demostración.</p>
+      <nav aria-label="Legal">
+        <a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a>
+      </nav>
+    </div>
+  </div>
+  <span class="footer__line" aria-hidden="true"></span>
+</footer>
+
+<script src="{{ url_for('static', filename='fibra/js/fiber-canvas.js') }}" defer></script>
+<script src="{{ url_for('static', filename='fibra/js/main.js') }}" defer></script>
+</body>
+</html>
